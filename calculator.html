@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mining calculator · KaliMint</title>
+<meta name="description" content="Estimate Bitcoin, Litecoin, Dogecoin, or Kaspa mining from your hashrate, power, and electricity cost, using live prices and network data.">
+<meta name="author" content="Katie Schley">
+<meta name="theme-color" content="#07110f">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://kaliwolf24.github.io/KaliMint/calculator.html">
+<meta property="og:site_name" content="KaliMint">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mining calculator · KaliMint">
+<meta property="og:description" content="Estimate Bitcoin, Litecoin, Dogecoin, or Kaspa mining from your hashrate, power, and electricity cost, using live prices and network data.">
+<meta property="og:url" content="https://kaliwolf24.github.io/KaliMint/calculator.html">
+<meta property="og:image" content="https://kaliwolf24.github.io/KaliMint/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KaliMint, crypto tools and custom work by Katie Schley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mining calculator · KaliMint">
+<meta name="twitter:description" content="Estimate Bitcoin, Litecoin, Dogecoin, or Kaspa mining from your hashrate, power, and electricity cost, using live prices and network data.">
+<meta name="twitter:image" content="https://kaliwolf24.github.io/KaliMint/assets/og.png">
+<meta name="twitter:image:alt" content="KaliMint, crypto tools and custom work by Katie Schley">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0c1c19"/><path fill="#5ef2c5" d="M9 6.5h3.1l3.9 6.2 3.9-6.2H23l-5.2 8L23 22.5h-3.1l-3.9-6.1-3.9 6.1H9l5.2-8z"/><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="7" fill="none" stroke="#5ef2c5" stroke-width="1.6"/></svg><span>Kali<span class="mint">Mint</span></span></a>
+    <nav class="site-nav nav-desktop" aria-label="Primary"><a href="index.html">Home</a><a href="calculator.html" aria-current="page">Calculator</a><a href="nfts.html">NFTs</a><a href="earn.html">Earn</a><a href="tip.html">Tip jar</a><a href="membership.html">Membership</a></nav>
+    <details class="nav-details">
+      <summary>Menu</summary>
+      <nav class="site-nav" aria-label="Primary mobile"><a href="index.html">Home</a><a href="calculator.html" aria-current="page">Calculator</a><a href="nfts.html">NFTs</a><a href="earn.html">Earn</a><a href="tip.html">Tip jar</a><a href="membership.html">Membership</a></nav>
+    </details>
+  </div>
+</header>
+<noscript><div class="wrap"><p class="banner">JavaScript is off. You can still read KaliMint. Live prices, the calculator, QR codes, and PayPal buttons need JavaScript.</p></div></noscript>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <p class="kicker">Live data</p>
+    <h1>Mining calculator</h1>
+    <p class="lede">Enter your miner. KaliMint loads a public price and the network hashrate, then estimates coins, power cost, and profit. <a href="disclaimer.html">Not financial advice</a>.</p>
+  </header>
+  <div class="split">
+    <form id="calc-form" novalidate>
+      <fieldset>
+        <legend>Coin</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="coin" value="btc" checked><span>Bitcoin<small>BTC · SHA-256</small></span></label>
+          <label class="choice"><input type="radio" name="coin" value="ltc"><span>Litecoin<small>LTC · Scrypt</small></span></label>
+          <label class="choice"><input type="radio" name="coin" value="doge"><span>Dogecoin<small>DOGE · Scrypt</small></span></label>
+          <label class="choice"><input type="radio" name="coin" value="kas"><span>Kaspa<small>KAS · kHeavyHash</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Your miner</legend>
+        <div class="field">
+          <label for="hashrate">Your hashrate</label>
+          <div class="row">
+            <input id="hashrate" name="hashrate" inputmode="decimal" autocomplete="off" aria-describedby="hashrate-hint">
+            <select id="hash-unit" aria-label="Hashrate unit"><option>H/s</option><option>kH/s</option><option>MH/s</option><option>GH/s</option><option selected>TH/s</option><option>PH/s</option><option>EH/s</option></select>
+          </div>
+          <p class="hint" id="hashrate-hint">The speed of your miner, not the whole network.</p>
+        </div>
+        <div class="field">
+          <label for="watts">Power (watts)</label>
+          <input id="watts" name="watts" inputmode="decimal" autocomplete="off" aria-describedby="watts-hint">
+          <p class="hint" id="watts-hint">Use the miner's wall draw if you know it. Enter 0 to ignore power.</p>
+        </div>
+        <div class="field">
+          <label for="kwh">Electricity (USD per kWh)</label>
+          <input id="kwh" name="kwh" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fee">Pool fee (%)</label>
+          <input id="fee" name="fee" inputmode="decimal" autocomplete="off" aria-describedby="fee-hint">
+          <p class="hint" id="fee-hint">Enter 0 if the pool charges no fee.</p>
+        </div>
+        <div class="field">
+          <label for="hardware">Hardware cost, USD (optional)</label>
+          <input id="hardware" name="hardware" inputmode="decimal" autocomplete="off" aria-describedby="hardware-hint">
+          <p class="hint" id="hardware-hint">Used only for a break-even estimate. Leave blank to skip.</p>
+        </div>
+      </fieldset>
+      <label class="check"><input id="manual-toggle" type="checkbox"> <span>Type the price and network figures yourself</span></label>
+      <fieldset id="manual" hidden>
+        <legend>Figures you enter</legend>
+        <p class="hint">Use this when live data fails, or when you want to try your own assumptions. Results will say they came from figures you typed.</p>
+        <div class="field">
+          <label for="manual-price">Coin price (USD)</label>
+          <input id="manual-price" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="manual-hr">Network hashrate</label>
+          <div class="row">
+            <input id="manual-hr" inputmode="decimal" autocomplete="off">
+            <select id="manual-hr-unit" aria-label="Network hashrate unit"><option>H/s</option><option>kH/s</option><option>MH/s</option><option>GH/s</option><option>TH/s</option><option>PH/s</option><option selected>EH/s</option></select>
+          </div>
+          <p class="hint">The whole network, not your miner.</p>
+        </div>
+        <div class="field">
+          <label for="manual-reward">Block reward (coins)</label>
+          <input id="manual-reward" inputmode="decimal" autocomplete="off">
+          <p class="hint">Coins created in one block, not the dollar value. Dogecoin's subsidy is a fixed 10,000 DOGE.</p>
+        </div>
+        <div class="field">
+          <label for="manual-blocktime">Block time (seconds)</label>
+          <input id="manual-blocktime" inputmode="decimal" autocomplete="off">
+          <p class="hint">Bitcoin's target is 600, Litecoin's is 150, Dogecoin's is 60, and Kaspa has used 0.1 (10 blocks per second).</p>
+        </div>
+      </fieldset>
+      <p id="form-error" class="warning" role="alert" hidden></p>
+      <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+    </form>
+    <div>
+      <section class="net-card" aria-labelledby="net-heading">
+        <p class="kicker" id="net-heading">Network right now</p>
+        <p id="calc-status" role="status">Loading network data…</p>
+        <dl id="net-facts" hidden></dl>
+        <ul id="net-notes" hidden></ul>
+        <button class="btn btn-secondary" id="reload" type="button">Reload live data</button>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Estimated output</h2>
+        <p id="results-empty">Enter your miner numbers and press Calculate.</p>
+        <div id="results-body" hidden>
+          <p id="results-mode"></p>
+          <div id="period-day"></div>
+          <div id="period-month"></div>
+          <div id="period-year"></div>
+          <p id="results-share"></p>
+          <p id="results-breakeven"></p>
+          <div id="results-warnings"></div>
+          <details>
+            <summary>Figures used</summary>
+            <ul id="results-used"></ul>
+          </details>
+          <p class="fine">A month here is 30 days. A year is 365 days. These estimates change when price or difficulty changes. Pool luck, stale shares, downtime, hardware failure, and taxes are not included. This is not financial advice.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="prose">
+    <h2>How the estimate is made</h2>
+    <p>Coins per day = (your hashrate ÷ network hashrate) × blocks per day × block reward × (1 − pool fee). Blocks per day = 86,400 ÷ block time in seconds. Revenue = coins × the USD price. Power cost per day = (watts ÷ 1,000) × 24 × your USD per kWh. Profit = revenue − power cost. Break-even days = hardware cost ÷ daily profit, and only when daily profit is above zero.</p>
+    <p>Your hashrate, watts, and electricity price stay in this browser. They are not sent to KaliMint or to the price services. If a service is down or rate-limits the request, use the checkbox to type figures yourself.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>KaliMint</strong>
+      <p><a href="disclaimer.html">Not financial advice</a>. KaliMint never holds your funds.</p>
+      <p><a href="mailto:ktbug2024@gmail.com">ktbug2024@gmail.com</a></p>
+    </div>
+    <nav aria-label="Explore">
+      <a href="calculator.html">Calculator</a>
+      <a href="nfts.html">NFTs</a>
+      <a href="earn.html">Earn</a>
+      <a href="tip.html">Tip jar</a>
+      <a href="membership.html">Membership</a>
+    </nav>
+    <nav aria-label="About">
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a id="github-link" rel="me" href="https://github.com/KaliWolf24">GitHub</a>
+      <span id="social-slot"></span>
+    </nav>
+    <nav aria-label="Legal">
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <div class="wrap footer-end"><p>© <span id="year">2026</span> Katie Schley</p></div>
+</footer>
+<script src="src/config.js"></script>
+<script src="src/util.js"></script>
+<script src="src/mining-math.js"></script>
+<script src="src/market.js"></script>
+<script src="src/calculator.js"></script>
+<script src="src/layout.js"></script>
+</body>
+</html>
